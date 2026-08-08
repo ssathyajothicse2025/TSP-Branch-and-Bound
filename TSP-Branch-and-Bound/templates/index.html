@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TSP - Branch and Bound</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Travelling Salesman Problem</h1>
+
+    <p class="subtitle">
+        Branch and Bound Algorithm
+    </p>
+
+    <div class="card">
+
+        <label for="matrix">
+            Enter Cost / Distance Matrix
+        </label>
+
+        <textarea
+            id="matrix"
+            rows="7"
+            placeholder="Example:
+0 10 15 20
+10 0 35 25
+15 35 0 30
+20 25 30 0"></textarea>
+
+        <p class="hint">
+            Enter one row per line. Separate values using spaces.
+        </p>
+
+        <button onclick="solveTSP()">
+            Find Optimal Path
+        </button>
+
+        <p id="error"></p>
+
+    </div>
+
+
+    <div id="result" class="hidden">
+
+        <div class="result-card">
+
+            <h2>Optimal Result</h2>
+
+            <div class="result-item">
+
+                <span>Number of Cities</span>
+
+                <strong id="cities">-</strong>
+
+            </div>
+
+            <div class="result-item">
+
+                <span>Optimal Path</span>
+
+                <strong id="path">-</strong>
+
+            </div>
+
+            <div class="result-item">
+
+                <span>Minimum Travel Cost</span>
+
+                <strong id="cost">-</strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Path Explanation</h2>
+
+            <p id="explanation"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
